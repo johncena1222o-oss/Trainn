@@ -579,9 +579,6 @@ function update(dt){
 
  speed=Number(speedSlider.value);
  height=Number(heightSlider.value);
-
- // Ab 250 km/h legt sich die Person hin.
- // Erst bei 80 km/h oder weniger steht sie wieder auf.
  if(speed>250)personLying=true;
  else if(speed<=80)personLying=false;
 
@@ -599,9 +596,6 @@ function update(dt){
  }
 
  wheelAngle+=metersPerSecond*dt/2.6;
-
- // Die Person rutscht nur weiter, solange die Rutschgrenze
- // überschritten ist. Bei niedrigerer Geschwindigkeit pausiert sie.
  const threshold=slipLimit();
 
  if(speed>threshold){
